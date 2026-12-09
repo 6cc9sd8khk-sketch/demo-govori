@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Говори! — сербский язык для русскоязычных</title>
+<meta name="description" content="Уроки сербского онлайн и в Белграде. Разговорный язык с первого занятия, подготовка к экзамену B1.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;800&family=Golos+Text:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#FFF7EA;--ink:#14142B;--red:#FF5A36;--blue:#2B3BFF;--yel:#FFD23F;--mint:#7EE0B5;--pink:#FFB8D9}
+*{box-sizing:border-box}html{scroll-behavior:smooth;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.55 'Golos Text',sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Unbounded,sans-serif;margin:0;line-height:1.05;letter-spacing:-.02em}
+p{margin:0}a{color:inherit}
+.w{max-width:1200px;margin:0 auto;padding:0 20px}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:16px 26px;border-radius:16px;background:var(--ink);color:#fff;font:600 16px 'Golos Text';text-decoration:none;border:2px solid var(--ink);cursor:pointer;box-shadow:4px 4px 0 var(--red);transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--red)}
+.btn:active{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--red)}
+.btn.y{background:var(--yel);color:var(--ink);box-shadow:4px 4px 0 var(--ink)}
+header{padding:18px 0}
+.hd{display:flex;justify-content:space-between;align-items:center;gap:16px}
+.logo{font:800 22px Unbounded;text-decoration:none;display:flex;align-items:center;gap:8px}
+.logo b{display:grid;place-items:center;width:38px;height:38px;border-radius:12px;background:var(--red);color:#fff;transform:rotate(-8deg)}
+.hd nav{display:flex;gap:6px;background:#fff;border:2px solid var(--ink);border-radius:14px;padding:5px}
+.hd nav a{padding:8px 14px;border-radius:10px;text-decoration:none;font-weight:500;font-size:15px}
+.hd nav a:hover{background:var(--yel)}
+.hero{display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:center;padding:40px 0 70px}
+.hero h1{font-size:clamp(40px,5.8vw,82px);font-weight:800}
+.hero h1 .hl{background:var(--yel);padding:0 .15em;border-radius:.2em;display:inline-block;transform:rotate(-2deg)}
+.hero h1 .bl{color:var(--blue)}
+.hero p{font-size:20px;margin:26px 0 32px;max-width:540px}
+.chips{display:flex;gap:10px;flex-wrap:wrap;margin-top:30px}
+.chips span{padding:8px 14px;border:2px solid var(--ink);border-radius:999px;font-size:14px;font-weight:500;background:#fff}
+.bub{position:relative;height:460px}
+.b{position:absolute;padding:18px 22px;border:2px solid var(--ink);border-radius:24px;font:600 22px Unbounded;box-shadow:5px 5px 0 var(--ink);animation:fl 5s ease-in-out infinite alternate}
+.b small{display:block;font:500 14px 'Golos Text';opacity:.75;margin-top:4px}
+.b1{background:var(--red);color:#fff;top:10px;left:10px;border-bottom-left-radius:4px}
+.b2{background:var(--mint);top:150px;right:0;border-bottom-right-radius:4px;animation-delay:-1.5s}
+.b3{background:var(--pink);top:300px;left:40px;border-bottom-left-radius:4px;animation-delay:-3s}
+.b4{background:#fff;top:240px;left:-10px;font-size:40px;padding:10px 18px;border-radius:50%;animation-delay:-2s}
+@keyframes fl{to{transform:translateY(-14px) rotate(1.5deg)}}
+section{padding:80px 0}
+.st{font-size:clamp(32px,4.2vw,56px);font-weight:800;margin-bottom:40px;max-width:800px}
+.st i{font-style:normal;color:var(--red)}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.card{border:2px solid var(--ink);border-radius:24px;padding:26px;background:#fff;transition:transform .2s}
+.card:nth-child(1){background:var(--yel)}.card:nth-child(3){background:var(--mint)}
+.card:hover{transform:rotate(-1.5deg) scale(1.02)}
+.card .ic{font:800 40px Unbounded;margin-bottom:28px}
+.card h3{font-size:19px;margin-bottom:10px}.card p{font-size:15px}
+/* тест уровня */
+.quiz{background:var(--blue);color:#fff;border-radius:36px;padding:56px;display:grid;grid-template-columns:.8fr 1.2fr;gap:50px;border:2px solid var(--ink);box-shadow:8px 8px 0 var(--ink)}
+.quiz h2{font-size:clamp(30px,3.6vw,48px);font-weight:800}
+.quiz .qp{opacity:.8;margin-top:16px}
+.qbox{background:#fff;color:var(--ink);border-radius:24px;padding:30px;border:2px solid var(--ink)}
+.qbar{height:8px;border-radius:9px;background:#E8E8F2;margin-bottom:22px;overflow:hidden}
+.qbar i{display:block;height:100%;width:0;background:var(--red);transition:width .4s}
+.qn{font-size:13px;font-weight:600;color:var(--blue);text-transform:uppercase;letter-spacing:.06em}
+.qq{font:600 22px Unbounded;margin:10px 0 20px}
+.qa{display:grid;gap:10px}
+.qa button{font:500 16px 'Golos Text';text-align:left;padding:14px 18px;border:2px solid var(--ink);border-radius:14px;background:#fff;cursor:pointer;transition:background .15s}
+.qa button:hover{background:var(--yel)}
+.qa button.right{background:var(--mint)}.qa button.wrong{background:var(--pink)}
+.res{text-align:center;display:none}
+.res b{display:block;font:800 80px Unbounded;color:var(--red);line-height:1;margin:10px 0}
+/* слово дня */
+.words{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.wd{perspective:900px;height:200px;cursor:pointer}
+.wd .in{position:relative;width:100%;height:100%;transition:transform .6s;transform-style:preserve-3d}
+.wd.flip .in{transform:rotateY(180deg)}
+.wd .f,.wd .bk{position:absolute;inset:0;border:2px solid var(--ink);border-radius:22px;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:16px;text-align:center;backface-visibility:hidden}
+.wd .f{background:#fff}.wd .f b{font:800 24px Unbounded}.wd .f span{font-size:13px;opacity:.6;margin-top:8px}
+.wd .bk{background:var(--red);color:#fff;transform:rotateY(180deg)}.wd .bk b{font:600 20px Unbounded}.wd .bk span{font-size:14px;margin-top:8px;opacity:.9}
+/* тарифы */
+.tg{display:inline-flex;border:2px solid var(--ink);border-radius:14px;padding:4px;background:#fff;margin-bottom:28px}
+.tg button{font:600 15px 'Golos Text';padding:10px 18px;border:0;border-radius:10px;background:none;cursor:pointer}
+.tg button.on{background:var(--ink);color:#fff}
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.pl{border:2px solid var(--ink);border-radius:26px;padding:30px;background:#fff;display:flex;flex-direction:column;gap:12px}
+.pl.hot{background:var(--yel);box-shadow:6px 6px 0 var(--ink)}
+.pl h3{font-size:20px}.pl .pr{font:800 46px Unbounded}.pl .pr small{font:500 15px 'Golos Text'}
+.pl ul{list-style:none;padding:0;margin:0;display:grid;gap:8px;font-size:15px;flex:1}
+.pl li::before{content:"✓ ";color:var(--blue);font-weight:700}
+.rev{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.rv2{border:2px solid var(--ink);border-radius:24px;padding:26px;background:#fff}
+.rv2 .who{display:flex;align-items:center;gap:12px;margin-top:20px;font-size:14px}
+.rv2 .av{width:44px;height:44px;border-radius:50%;border:2px solid var(--ink);display:grid;place-items:center;font:800 16px Unbounded}
+.cta{background:var(--red);border:2px solid var(--ink);border-radius:36px;padding:56px;display:grid;grid-template-columns:1fr 1fr;gap:40px;color:#fff}
+.cta h2{font-size:clamp(34px,4.4vw,60px);font-weight:800}
+form{display:grid;gap:12px}
+input,select{font:500 16px 'Golos Text';padding:16px;border:2px solid var(--ink);border-radius:14px;background:#fff;color:var(--ink);outline:none}
+input:focus{box-shadow:3px 3px 0 var(--ink)}
+.ok{display:none;background:#fff;color:var(--ink);border:2px solid var(--ink);border-radius:20px;padding:30px;font-size:18px}
+.ok b{font:800 30px Unbounded;display:block;margin-bottom:8px}
+footer{padding:40px 0;font-size:14px}
+footer .w{display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px}
+.rv{opacity:0;transform:translateY(26px) rotate(1deg);transition:.7s cubic-bezier(.2,.9,.3,1.2)}.rv.in{opacity:1;transform:none}
+@media(max-width:900px){.hd nav{display:none}.hero,.quiz,.cta{grid-template-columns:1fr}.bub{height:330px}.b{font-size:18px}.b2{top:120px}.b3{top:230px}.b4{top:170px}
+ .cards,.words{grid-template-columns:1fr 1fr}.plans,.rev{grid-template-columns:1fr}.quiz,.cta{padding:28px 20px;border-radius:26px}section{padding:56px 0}.wd{height:170px}}
+@media(max-width:560px){.cards{grid-template-columns:1fr}.hd .btn{display:none}}
+</style>
+</head>
+<body>
+<header><div class="w hd"><a class="logo" href="#"><b>Г</b>Говори!</a><nav><a href="#test">Тест уровня</a><a href="#words">Слова</a><a href="#price">Цены</a><a href="#go">Запись</a></nav><a class="btn y" href="#go" style="padding:12px 18px">Пробный урок</a></div></header>
+
+<main>
+<div class="w hero">
+  <div>
+    <h1>Заговорите <span class="hl">по-сербски</span> <span class="bl">за 3 месяца</span></h1>
+    <p>Разговорный сербский для тех, кто переехал: магазин, врач, документы и соседи — с первого урока. Онлайн и в Белграде.</p>
+    <a class="btn" href="#test">Узнать свой уровень →</a>
+    <div class="chips"><span>A1 → B1</span><span>Кириллица и латиница</span><span>Подготовка к экзамену</span></div>
+  </div>
+  <div class="bub" aria-hidden="true">
+    <div class="b b1">Zdravo! 👋<small>Привет!</small></div>
+    <div class="b b2">Hvala lepo<small>Большое спасибо</small></div>
+    <div class="b b3">Može kafa?<small>Можно кофе?</small></div>
+    <div class="b b4">Ћ</div>
+  </div>
+</div>
+
+<section><div class="w">
+  <h2 class="st rv">Учим язык, <i>который нужен в жизни</i></h2>
+  <div class="cards">
+    <div class="card rv"><div class="ic">01</div><h3>Живые ситуации</h3><p>Разыгрываем диалоги: банк, МУП, рынок, аренда квартиры.</p></div>
+    <div class="card rv"><div class="ic">02</div><h3>Без зубрёжки</h3><p>Грамматика через примеры, а не таблицы. Падежи — без боли.</p></div>
+    <div class="card rv"><div class="ic">03</div><h3>Домашка 15 мин</h3><p>Короткие задания в Telegram, которые реально успеваешь сделать.</p></div>
+    <div class="card rv"><div class="ic">04</div><h3>Носитель в команде</h3><p>Раз в месяц — разговорный клуб с носителями языка.</p></div>
+  </div>
+</div></section>
+
+<section id="test"><div class="w">
+  <div class="quiz rv">
+    <div><h2>Какой у вас уровень?</h2><p class="qp">4 вопроса, 1 минута. Подберём группу или формат индивидуальных занятий.</p></div>
+    <div class="qbox">
+      <div id="qwrap"><div class="qbar"><i id="qbar"></i></div><div class="qn" id="qn"></div><div class="qq" id="qq"></div><div class="qa" id="qa"></div></div>
+      <div class="res" id="res"><div class="qn">Ваш уровень</div><b id="lvl">A1</b><p id="lvtx" style="margin-bottom:20px"></p><a class="btn" href="#go">Записаться в группу →</a></div>
+    </div>
+  </div>
+</div></section>
+
+<section id="words"><div class="w">
+  <h2 class="st rv">Слова недели <i>— нажмите на карточку</i></h2>
+  <div class="words" id="wds"></div>
+</div></section>
+
+<section id="price"><div class="w">
+  <h2 class="st rv">Цены</h2>
+  <div class="tg" id="tg"><button class="on" data-m="1">Индивидуально</button><button data-m="0">В группе</button></div>
+  <div class="plans" id="plans"></div>
+</div></section>
+
+<section><div class="w">
+  <h2 class="st rv">Что говорят ученики</h2>
+  <div class="rev">
+    <div class="rv2 rv"><p>«Через два месяца сама поговорила с хозяйкой квартиры про ремонт. Без переводчика!»</p><div class="who"><span class="av" style="background:var(--pink)">А</span>Алина, Белград</div></div>
+    <div class="rv2 rv"><p>«Сдал экзамен на B1 с первого раза. Особенно помогли пробные тесты и разбор ошибок.»</p><div class="who"><span class="av" style="background:var(--mint)">Д</span>Дмитрий, Нови-Сад</div></div>
+    <div class="rv2 rv"><p>«Группа по вечерам — лучшее, что случилось со мной после переезда. Ещё и друзей нашла.»</p><div class="who"><span class="av" style="background:var(--yel)">М</span>Мария, онлайн</div></div>
+  </div>
+</div></section>
+
+<section id="go"><div class="w">
+  <div class="cta rv">
+    <div><h2>Первый урок — бесплатно</h2><p style="margin-top:18px;font-size:18px">30 минут: знакомимся, определяем уровень и цель. Напишем в Telegram в течение пары часов.</p></div>
+    <div>
+      <form id="f" novalidate>
+        <input name="n" placeholder="Ваше имя" required>
+        <input name="c" placeholder="Telegram или телефон" required>
+        <select name="t" id="fmt"><option>Индивидуально</option><option>В группе</option><option>Подготовка к экзамену</option></select>
+        <button class="btn y" type="submit">Записаться бесплатно →</button>
+      </form>
+      <div class="ok" id="ok"><b>Super! 🎉</b>Заявка у нас. Скоро напишем, чтобы выбрать время.</div>
+    </div>
+  </div>
+</div></section>
+</main>
+<footer><div class="w"><span>© 2026 Говори! · Школа сербского</span><span>Демо-проект студии noise. Компания вымышленная.</span></div></footer>
+
+<script>
+const Q=[['Как сказать «спасибо»?',['Molim','Hvala','Izvinite'],1],['Выберите правильно: «Ja ___ u Beogradu»',['živim','živiš','žive'],0],['«Koliko košta?» — это…',['Который час?','Сколько стоит?','Где находится?'],1],['Какой падеж: «Idem u prodavnic<b>u</b>»?',['Номинатив','Акузатив','Датив'],1]];
+let qi=0,sc=0;const $=id=>document.getElementById(id);
+function q(){const [t,a,r]=Q[qi];$('qn').textContent='Вопрос '+(qi+1)+' из '+Q.length;$('qq').innerHTML=t;$('qbar').style.width=(qi/Q.length*100)+'%';
+ $('qa').innerHTML=a.map((x,i)=>`<button data-i="${i}">${x}</button>`).join('');}
+$('qa').onclick=e=>{const b=e.target.closest('button');if(!b||$('qa').dataset.lock)return;const r=Q[qi][2];$('qa').dataset.lock=1;
+ b.classList.add(+b.dataset.i===r?'right':'wrong');if(+b.dataset.i===r)sc++;else $('qa').children[r].classList.add('right');
+ setTimeout(()=>{delete $('qa').dataset.lock;qi++;if(qi<Q.length)q();else{$('qbar').style.width='100%';$('qwrap').style.display='none';$('res').style.display='block';
+  const L=sc<=1?['A1','Начнём с основ: алфавит, приветствия, числа и первые диалоги.']:sc<=3?['A2','Базу знаете! Пора разговориться и разобраться с падежами.']:['B1','Отлично! Можно готовиться к экзамену и говорить свободнее.'];$('lvl').textContent=L[0];$('lvtx').textContent=L[1];}},700)};
+q();
+const W=[['Ćao','чао','Привет / пока','Универсально и неформально'],['Polako','полако','Спокойно, не спеши','Главное слово Балкан'],['Komšija','комшия','Сосед','Без него никуда'],['Ajde!','айде','Давай! Пошли!','Для всего на свете'],['Pekara','пекара','Пекарня','Бурек — там'],['Račun','рачун','Счёт, чек','«Račun, molim»'],['Stan','стан','Квартира','Не путать с «станом»'],['Lepo','лепо','Красиво, хорошо','«Baš lepo!»']];
+$('wds').innerHTML=W.map(w=>`<div class="wd rv"><div class="in"><div class="f"><b>${w[0]}</b><span>[${w[1]}]</span></div><div class="bk"><b>${w[2]}</b><span>${w[3]}</span></div></div></div>`).join('');
+$('wds').onclick=e=>{const c=e.target.closest('.wd');if(c)c.classList.toggle('flip')};
+const PL={1:[['Старт',22,'урок 60 мин',['Программа под вашу цель','Домашка в Telegram','Перенос за 12 ч']],['Месяц',80,'4 урока',['Экономия 8 €','Разбор ошибок голосом','Доступ к разговорному клубу'],1],['Экзамен B1',290,'12 уроков',['Пробные тесты','Устная часть с носителем','Гарантия пересдачи']]],
+ 0:[['Пробный',0,'первое занятие',['Знакомство с группой','Определяем уровень','Без обязательств']],['Месяц',60,'8 занятий по 90 мин',['Группа до 6 человек','Вечером или по субботам','Разговорный клуб'],1],['Интенсив',150,'3 месяца',['A1 → A2 за 12 недель','Сертификат курса','Скидка 15%']]]};
+function plans(m){$('plans').innerHTML=PL[m].map(([n,p,s,l,h])=>`<div class="pl${h?' hot':''}"><h3>${n}</h3><div class="pr">${p} € <small>/ ${s}</small></div><ul>${l.map(x=>`<li>${x}</li>`).join('')}</ul><a class="btn${h?'':' y'}" href="#go" data-f="${m==1?'Индивидуально':'В группе'}">Выбрать</a></div>`).join('')}
+plans(1);$('tg').onclick=e=>{const b=e.target.closest('button');if(!b)return;$('tg').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));plans(b.dataset.m)};
+$('plans').onclick=e=>{const a=e.target.closest('[data-f]');if(a)$('fmt').value=a.dataset.f};
+$('f').onsubmit=e=>{e.preventDefault();let ok=true;e.target.querySelectorAll('[required]').forEach(i=>{const b=!i.value.trim();i.style.borderColor=b?'#fff':'';i.style.background=b?'#FFE1DA':'';if(b)ok=false});if(ok){e.target.style.display='none';$('ok').style.display='block'}};
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.1});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
