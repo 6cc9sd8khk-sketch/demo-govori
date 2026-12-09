@@ -25,7 +25,17 @@ header{padding:18px 0}
 .hd nav{display:flex;gap:6px;background:#fff;border:2px solid var(--ink);border-radius:14px;padding:5px}
 .hd nav a{padding:8px 14px;border-radius:10px;text-decoration:none;font-weight:500;font-size:15px}
 .hd nav a:hover{background:var(--yel)}
-.hero{display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:center;padding:40px 0 70px}
+.hero{display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:center;padding-top:40px;padding-bottom:70px}
+.hp{position:absolute;left:12%;right:4%;top:40px;bottom:30px;border:2px solid var(--ink);border-radius:30px;overflow:hidden;box-shadow:8px 8px 0 var(--ink);transform:rotate(3deg);background:var(--blue)}
+.hp img{width:100%;height:100%;object-fit:cover;display:block}
+.b{z-index:2}
+.pics{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;margin-top:56px}
+.pic{margin:0;border:2px solid var(--ink);border-radius:22px;background:#fff;padding:10px 10px 0;box-shadow:5px 5px 0 var(--ink);transition:transform .3s}
+.pics .pic.in:nth-child(odd){transform:rotate(-2.5deg)}.pics .pic.in:nth-child(even){transform:rotate(2deg) translateY(26px)}
+.pics .pic.in:hover{transform:rotate(0) scale(1.03)}
+.pic img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:14px;display:block}
+.pic figcaption{font:700 15px Unbounded;padding:12px 4px 14px;display:flex;justify-content:space-between;gap:8px}
+.pic figcaption span{font:500 13px 'Golos Text';opacity:.6}
 .hero h1{font-size:clamp(40px,5.8vw,82px);font-weight:800}
 .hero h1 .hl{background:var(--yel);padding:0 .15em;border-radius:.2em;display:inline-block;transform:rotate(-2deg)}
 .hero h1 .bl{color:var(--blue)}
@@ -96,7 +106,7 @@ input:focus{box-shadow:3px 3px 0 var(--ink)}
 footer{padding:40px 0;font-size:14px}
 footer .w{display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px}
 .rv{opacity:0;transform:translateY(26px) rotate(1deg);transition:.7s cubic-bezier(.2,.9,.3,1.2)}.rv.in{opacity:1;transform:none}
-@media(max-width:900px){.hd nav{display:none}.hero,.quiz,.cta{grid-template-columns:1fr}.bub{height:330px}.b{font-size:18px}.b2{top:120px}.b3{top:230px}.b4{top:170px}
+@media(max-width:900px){.pics{grid-template-columns:1fr 1fr;gap:16px}.hp{left:8%;right:2%}.hd nav{display:none}.hero,.quiz,.cta{grid-template-columns:1fr}.bub{height:330px}.b{font-size:18px}.b2{top:120px}.b3{top:230px}.b4{top:170px}
  .cards,.words{grid-template-columns:1fr 1fr}.plans,.rev{grid-template-columns:1fr}.quiz,.cta{padding:28px 20px;border-radius:26px}section{padding:56px 0}.wd{height:170px}}
 @media(max-width:560px){.cards{grid-template-columns:1fr}.hd .btn{display:none}}
 </style>
@@ -113,6 +123,7 @@ footer .w{display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px}
     <div class="chips"><span>A1 → B1</span><span>Кириллица и латиница</span><span>Подготовка к экзамену</span></div>
   </div>
   <div class="bub" aria-hidden="true">
+    <div class="hp"><img src="img/p21.webp" alt=""></div>
     <div class="b b1">Zdravo! 👋<small>Привет!</small></div>
     <div class="b b2">Hvala lepo<small>Большое спасибо</small></div>
     <div class="b b3">Može kafa?<small>Можно кофе?</small></div>
@@ -127,6 +138,12 @@ footer .w{display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px}
     <div class="card rv"><div class="ic">02</div><h3>Без зубрёжки</h3><p>Грамматика через примеры, а не таблицы. Падежи — без боли.</p></div>
     <div class="card rv"><div class="ic">03</div><h3>Домашка 15 мин</h3><p>Короткие задания в Telegram, которые реально успеваешь сделать.</p></div>
     <div class="card rv"><div class="ic">04</div><h3>Носитель в команде</h3><p>Раз в месяц — разговорный клуб с носителями языка.</p></div>
+  </div>
+  <div class="pics">
+    <figure class="pic rv"><img src="img/p19.webp" alt="Группа на занятии" loading="lazy"><figcaption>Группы <span>до 6 чел.</span></figcaption></figure>
+    <figure class="pic rv"><img src="img/p13.webp" alt="Тетрадь и кофе" loading="lazy"><figcaption>Домашка <span>15 мин</span></figcaption></figure>
+    <figure class="pic rv"><img src="img/p23.webp" alt="Разговорный клуб в парке" loading="lazy"><figcaption>Клуб <span>в парке</span></figcaption></figure>
+    <figure class="pic rv"><img src="img/p3.webp" alt="Старая гравюра Белграда" loading="lazy"><figcaption>Белград <span>история</span></figcaption></figure>
   </div>
 </div></section>
 
