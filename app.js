@@ -1,163 +1,165 @@
-/* Говори! — «Две азбуки» */
-(()=>{
-const {$,$$,reduce,fine}=Kit;
-Kit.hold=!reduce;
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
-/* ---------- плитки ГОВОРИ! ↔ GOVORI! ---------- */
-const CY='ГОВОРИ!',LA='GOVORI!';
-const C1=['#FF5A36','#FFD23F','#2B3BFF','#7EE0B5','#FFB8D9','#FFD23F','#14142B'];
-const C2=['#14142B','#FFB8D9','#FFD23F','#2B3BFF','#FF5A36','#7EE0B5','#FF5A36'];
-const dark=c=>['#FF5A36','#2B3BFF','#14142B'].includes(c);
-const fw=$('#flipw');
-[...CY].forEach((ch,i)=>{const d=document.createElement('span');d.className='fc';
-  d.innerHTML=`<span class="fc-sh"></span><span class="fc-i"><span class="fc-a" style="background:${C1[i]};color:${dark(C1[i])?'#fff':'#14142B'}">${ch}</span><span class="fc-b" style="background:${C2[i]};color:${dark(C2[i])?'#fff':'#14142B'}">${LA[i]}</span></span>`;
-  fw.append(d)});
-const tiles=$$('.fc'),inners=tiles.map(t=>t.querySelector('.fc-i'));const rot=tiles.map(()=>0);
-const flip=(i,d=0)=>{rot[i]+=180;gsap.to(inners[i],{rotateX:rot[i],duration:1,delay:d,ease:'back.out(1.7)',overwrite:true})};
+/* кириллица → латиница (сербская, 1 буква = 1 звук) */
+const L={'А':'A','Б':'B','В':'V','Г':'G','Д':'D','Ђ':'Đ','Е':'E','Ж':'Ž','З':'Z','И':'I','Ј':'J','К':'K','Л':'L','Љ':'Lj','М':'M','Н':'N','Њ':'Nj','О':'O','П':'P','Р':'R','С':'S','Т':'T','Ћ':'Ć','У':'U','Ф':'F','Х':'H','Ц':'C','Ч':'Č','Џ':'Dž','Ш':'Š'};
+const isUp=c=>c!==c.toLowerCase();
+const lat=s=>[...s].map((ch,i,a)=>{const r=L[ch.toUpperCase()];if(r===undefined)return ch;if(!isUp(ch))return r.toLowerCase();
+  if(r.length>1&&a[i+1]&&isUp(a[i+1]))return r.toUpperCase();return r}).join('');
 
-/* ---------- шапка ---------- */
-const hd=$('#hd');let y0=0;
-addEventListener('scroll',()=>{const y=scrollY;hd.classList.toggle('sc',y>30);hd.classList.toggle('off',y>y0&&y>500);y0=y},{passive:true});
+let AB='c';try{AB=localStorage.getItem('govori-ab')||'c'}catch(e){}
+const T=s=>AB==='c'?s:lat(s);
+const sr=(c,cls='',t='')=>`<span class="sr${cls?' '+cls:''}" lang="sr" data-c="${esc(c)}"${t?` data-t="${esc(t)}"`:''}>${esc(T(c))}</span>`;
 
-/* ---------- форма ---------- */
-const fmt=$('#fmt');
-const setFmt=t=>fmt.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.textContent===t));
-fmt.addEventListener('click',e=>{const b=e.target.closest('button');if(b)setFmt(b.textContent)});
-$('#f').addEventListener('submit',e=>{e.preventDefault();let ok=true;
-  e.target.querySelectorAll('[required]').forEach(i=>{const b=!i.value.trim();i.classList.toggle('err',b);if(b)ok=false});
-  if(!ok)return;e.target.hidden=true;$('#ok').hidden=false;ScrollTrigger.refresh();
-  if(!reduce){const s=new SplitText('#okb',{type:'chars'});gsap.from(s.chars,{yPercent:-160,rotate:()=>gsap.utils.random(-40,40),opacity:0,duration:1,stagger:.06,ease:'bounce.out'})}});
+/* голос: только если в браузере есть сербский/хорватский/боснийский */
+let V=null;
+const pickV=()=>{const vs=speechSynthesis.getVoices();V=vs.find(v=>/^sr/i.test(v.lang))||vs.find(v=>/^(hr|bs)/i.test(v.lang))||null};
+if('speechSynthesis' in window){pickV();speechSynthesis.addEventListener?.('voiceschanged',pickV)}
+const say=c=>{if(!V)return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(/^sr/i.test(V.lang)?c:lat(c));u.voice=V;u.lang=V.lang;u.rate=.88;speechSynthesis.speak(u)}catch(e){}};
 
-/* ---------- тест ---------- */
-const Q=[['Как сказать «спасибо»?',['Molim','Hvala','Izvinite'],1],['Выберите правильно: «Ja ___ u Beogradu»',['živim','živiš','žive'],0],['«Koliko košta?» — это…',['Который час?','Сколько стоит?','Где находится?'],1],['Какой падеж: «Idem u prodavnic<u>u</u>»?',['Номинатив','Акузатив','Датив'],1]];
-let qi=0,sc=0,lock=false;const qa=$('#qa'),dots=$$('#qd i');
-const drawQ=()=>{const [t,a]=Q[qi];$('#qn').textContent=`Вопрос ${qi+1} из ${Q.length}`;$('#qq').innerHTML=t;
-  qa.innerHTML=a.map((x,i)=>`<button type="button" data-i="${i}">${x}</button>`).join('');
-  dots.forEach((d,i)=>{d.classList.toggle('on',i===qi);d.classList.toggle('done',i<qi)});
-  if(!reduce)gsap.from(['#qn','#qq',...qa.children],{x:50,opacity:0,duration:.7,stagger:.06,ease:'expo.out'})};
-const finish=()=>{$('#qwrap').hidden=true;const r=$('#res');r.hidden=false;dots.forEach(d=>{d.classList.remove('on');d.classList.add('done')});
-  const L=sc<=1?['A1','Начнём с основ: алфавит, приветствия, числа и первые диалоги.']:sc<=3?['A2','Базу знаете! Пора разговориться и разобраться с падежами.']:['B1','Отлично! Можно готовиться к экзамену и говорить свободнее.'];
-  $('#lvl').textContent=L[0];$('#lvtx').textContent=L[1];
-  if(reduce)return;
-  gsap.from('#lvl',{scale:0,rotate:-30,duration:1.1,ease:'elastic.out(1,.45)'});
-  gsap.from(['#lvtx','#res .btn','#again'],{y:20,opacity:0,duration:.7,stagger:.08,delay:.3,ease:'expo.out'});
-  const box=$('#qbox'),cols=['#FF5A36','#FFD23F','#2B3BFF','#7EE0B5','#FFB8D9'];
-  for(let i=0;i<26;i++){const c=document.createElement('i');Object.assign(c.style,{position:'absolute',left:'50%',top:'40%',width:'12px',height:'12px',borderRadius:i%2?'50%':'3px',background:cols[i%5],pointerEvents:'none'});
-    box.style.position='relative';box.append(c);
-    gsap.to(c,{x:gsap.utils.random(-260,260),y:gsap.utils.random(-200,160),rotate:gsap.utils.random(-360,360),opacity:0,duration:gsap.utils.random(1,1.8),ease:'power3.out',onComplete:()=>c.remove()})}};
-qa.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||lock)return;lock=true;const r=Q[qi][2];
-  const right=+b.dataset.i===r;b.classList.add(right?'right':'wrong');if(right)sc++;else qa.children[r].classList.add('right');
-  if(!reduce)gsap.fromTo(b,{scale:.94},{scale:1,duration:.6,ease:'elastic.out(1,.4)'});
-  setTimeout(()=>{lock=false;qi++;qi<Q.length?drawQ():finish()},750)});
-$('#again').addEventListener('click',()=>{qi=0;sc=0;$('#res').hidden=true;$('#qwrap').hidden=false;drawQ()});
+/* плашки логотипа */
+const tiles=$('#tiles'),R=[-3,2.2,-1.4,3,-2.4,1.6,4];
+tiles.innerHTML=[...'ГОВОРИ!'].map((c,i)=>{const l=lat(c);return `<button class="tl" type="button" style="--r:${R[i]}deg;--i:${i}" aria-label="${c==='!'?'Восклицательный знак':'Буква '+c+', латиницей '+l}"><span class="in"><span class="f" aria-hidden="true">${c}</span><span class="k${l.length>1?' two':''}" aria-hidden="true">${l}</span></span></button>`}).join('');
+const TL=$$('.tl');
+const tilesTo=(b,anim)=>TL.forEach((t,i)=>setTimeout(()=>t.classList.toggle('b',b),anim&&!RM?i*75:0));
+TL.forEach(t=>t.addEventListener('click',()=>t.classList.toggle('b')));
+
+/* переключить весь сайт */
+const msg=$('#fm'),MSG='Здраво! Желим да научим српски.';let msgEdited=false;
+function paint(anim){
+  document.body.dataset.ab=AB;
+  $('#ab').setAttribute('aria-checked',String(AB==='l'));
+  const vh=innerHeight;let k=0;
+  $$('.sr').forEach(el=>{const t=T(el.dataset.c);if(el.textContent===t)return;const r=el.getBoundingClientRect();
+    if(!anim||RM||r.bottom<0||r.top>vh){el.textContent=t;return}
+    const d=Math.min(k++*16,520);setTimeout(()=>{el.classList.add('fl');setTimeout(()=>{el.textContent=t;el.classList.remove('fl')},130)},d)});
+  tilesTo(AB==='l',anim);
+  if(!msgEdited)msg.value=T(MSG);
+  hideTip();
+}
+const flip=()=>{AB=AB==='c'?'l':'c';try{localStorage.setItem('govori-ab',AB)}catch(e){}paint(true)};
+$('#ab').addEventListener('click',flip);
+$$('[data-flip]').forEach(b=>b.addEventListener('click',flip));
+msg.addEventListener('input',()=>{msgEdited=true});
+
+/* подсказка-перевод по нажатию на сербское слово */
+const tip=document.createElement('div');tip.className='tip';tip.setAttribute('role','status');document.body.append(tip);
+function hideTip(){tip.classList.remove('on')}
+function showTip(el){
+  const r=el.getBoundingClientRect();
+  tip.innerHTML=`<b>${sr(el.dataset.c)}</b>${esc(el.dataset.t)}${V?'<em>звучит по-сербски</em>':''}`;
+  const x=Math.min(Math.max(r.left+r.width/2,140),innerWidth-140);
+  tip.style.left=x+'px';tip.style.top=(r.top+scrollY)+'px';tip.classList.add('on');say(el.dataset.c);
+}
+document.addEventListener('click',e=>{const w=e.target.closest('.w,[data-say]');if(w&&w.dataset.t){showTip(w)}else if(!e.target.closest('.tip'))hideTip()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')hideTip()});
+addEventListener('scroll',hideTip,{passive:true});
+$$('.w').forEach(w=>{w.tabIndex=0;w.setAttribute('role','button');w.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();showTip(w)}})});
+
+/* урок в пекарне */
+const D=[['p','Добар дан! Изволите?','Добрый день! Что желаете?'],
+ ['y','Један бурек са сиром, молим.','Один бурек с сыром, пожалуйста.',0],
+ ['p','Може. Још нешто?','Хорошо. Что-нибудь ещё?'],
+ ['y','И један јогурт. Колико кошта?','И один йогурт. Сколько с меня?',1],
+ ['p','Триста динара.','Триста динаров.'],
+ ['y','Изволите. Хвала!','Вот, пожалуйста. Спасибо!','t'],
+ ['p','Пријатно!','Приятного аппетита!']];
+const IT=[['Бурек са сиром','220,00'],['Јогурт','80,00']];
+const chat=$('#chat'),rep=$('#reply'),rci=$('#rci'),rct=$('#rct');let step=0,run=0;
+const wait=ms=>new Promise(r=>setTimeout(r,RM?0:ms));
+const bubble=(w,c,t)=>{const m=document.createElement('div');m.className='msg '+w;
+  m.innerHTML=(w==='p'?'<span class="who">Мира, пекарня</span>':'')+sr(c)+`<small>${esc(t)}</small>`;chat.append(m)};
+function print(it){
+  if(it==='t'){rct.hidden=false;return}
+  rci.querySelector('.empty')?.remove();
+  const p=document.createElement('p');p.className='row new';p.innerHTML=sr(IT[it][0])+`<span>${IT[it][1]}</span>`;rci.append(p);
+}
+async function baker(id){
+  const ty=document.createElement('div');ty.className='msg p typing';ty.innerHTML='<i></i><i></i><i></i>';chat.append(ty);
+  await wait(850);ty.remove();if(id!==run)return;
+  const [,c,t]=D[step];bubble('p',c,t);step++;offer(id);
+}
+function offer(id){
+  rep.innerHTML='';
+  if(step>=D.length){rep.innerHTML='<p class="done">Готово: вы купили бурек по-сербски. На первом уроке будет так же, только про вашу жизнь.</p><button class="btn ghost sm" type="button" id="re">Ещё раз</button>';$('#re').addEventListener('click',reset);return}
+  const [w,c,t,it]=D[step];
+  if(w==='p'){baker(id);return}
+  rep.innerHTML=`<button class="chip" type="button"><span class="lab">Ответить</span>${sr(c)}<small>${esc(t)}</small></button>`;
+  rep.querySelector('.chip').addEventListener('click',async()=>{rep.innerHTML='';bubble('y',c,t);step++;if(it!==undefined)print(it);await wait(350);if(id===run)offer(id)});
+}
+function reset(){run++;step=0;chat.innerHTML='';rci.innerHTML='<p class="row empty">…</p>';rct.hidden=true;offer(run)}
+new IntersectionObserver((en,o)=>{if(en[0].isIntersecting){o.disconnect();reset()}},{threshold:.35}).observe($('#urok .scene'));
+
+/* ложные друзья */
+const LZ=[['вредан','вредный','трудолюбивый'],['стан','стан, фигура','квартира'],['сто','число 100','стол'],['позориште','позорище','театр'],
+ ['недеља','неделя','воскресенье'],['кућа','куча','дом'],['горе','горе, беда','наверху'],['ружа','ружьё','роза']];
+$('#lz').innerHTML=LZ.map(([c,g,r])=>`<li><button class="lzc" type="button" aria-pressed="false"><span class="wd">${sr(c)}</span><span class="lab">Кажется</span><span class="g">${esc(g)}</span><span class="r"><span class="lab">На деле</span><b>${esc(r)}</b></span><span class="q">нажмите, чтобы проверить</span></button></li>`).join('');
+$('#lz').addEventListener('click',e=>{const b=e.target.closest('.lzc');if(!b)return;const on=b.classList.toggle('on');b.setAttribute('aria-pressed',String(on));if(on)say(b.querySelector('.sr').dataset.c)});
+
+/* подписи на фото Белграда */
+const PN=[['Дунав','Дунай',46,72,34],['Велико ратно острво','Большой военный остров',70,59,44],['Нови Београд','Новый Белград',17,53,40],['аутобус','автобус',55,93,46],['брод','корабль, здесь — плавучий ресторан',36,64,90]];
+$('#pins').innerHTML=PN.map(([c,t,x,y,h])=>`<li class="pin" style="--x:${x}%;--y:${y}%;--h:${h}px"><button type="button" class="w-pin" data-say data-c="${esc(c)}" data-t="${esc(t)}">${sr(c)}</button><i></i></li>`).join('');
+
+/* тест уровня */
+const Q=[['Как сказать «спасибо»?',['Молим','Хвала','Извините'],1],
+ ['Что вставить: «Ја ___ у Београду»?',['живим','живиш','живе'],0],
+ ['«Колико кошта?» — это…',['Который час?','Сколько стоит?','Где это?'],1,1],
+ ['Какой падеж в «Идем у продавницу»?',['именительный','винительный','дательный'],1,1]];
+const LV=[['A0','Начинаем с нуля — и это нормально. Группы A1 стартуют каждый месяц, первый урок бесплатный.'],
+ ['A1','Основа есть. Дальше — разговорная практика: группа A1+ или индивидуальные уроки.'],
+ ['A2','Вы уже говорите. Следующий шаг — B1 и подготовка к экзамену.']];
+const qb=$('#qbox'),qd=$$('#qd li');let qi=0,sc=0;
+const wrapSr=s=>esc(s).replace(/«([^»]+)»/g,(m,x)=>/[а-яё]/i.test(x)&&/[јћђљњџ]|Ја|Колико|Идем/.test(x)?'«'+sr(x)+'»':m);
+function drawQ(){
+  qd.forEach((d,i)=>d.classList.toggle('on',i<=qi));
+  const [q,a,,ru]=Q[qi];
+  qb.innerHTML=`<p class="qn">Вопрос ${qi+1} из ${Q.length}</p><p class="qq">${wrapSr(q)}</p><div class="qa">${a.map((x,i)=>`<button type="button" data-i="${i}">${ru?esc(x):sr(x)}</button>`).join('')}</div>`;
+}
+qb.addEventListener('click',e=>{
+  const b=e.target.closest('.qa button');
+  if(b){if(qb.dataset.lock)return;qb.dataset.lock=1;const ok=+b.dataset.i===Q[qi][2];if(ok)sc++;b.classList.add(ok?'right':'wrong');
+    if(!ok)qb.querySelector(`[data-i="${Q[qi][2]}"]`).classList.add('right');
+    setTimeout(()=>{delete qb.dataset.lock;qi++;qi<Q.length?drawQ():result()},RM?150:750);return}
+  if(e.target.closest('#qagain')){qi=0;sc=0;drawQ()}
+});
+function result(){
+  const [lv,t]=LV[sc<2?0:sc<4?1:2];
+  qb.innerHTML=`<div class="res"><p class="qn">Ваш уровень</p><p class="lv">${lv}</p><p>${t}</p><a class="btn" href="#pisi">Записаться на пробный урок</a><button class="again" type="button" id="qagain">Пройти ещё раз</button></div>`;
+}
 drawQ();
 
-/* ---------- слова ---------- */
-const W=[['Ćao','чао','Привет / пока','Универсально и неформально'],['Polako','полако','Спокойно, не спеши','Главное слово Балкан'],['Komšija','комшия','Сосед','Без него никуда'],['Ajde!','айде','Давай! Пошли!','Для всего на свете'],['Pekara','пекара','Пекарня','Бурек — там'],['Račun','рачун','Счёт, чек','«Račun, molim»'],['Stan','стан','Квартира','Не путать с «станом»'],['Lepo','лепо','Красиво, хорошо','«Baš lepo!»']];
-const WC=['#FFD23F','#7EE0B5','#FFB8D9','#fff','#FF5A36','#2B3BFF','#FFD23F','#7EE0B5'];
-const wds=$('#wds');
-W.forEach((w,i)=>{const d=document.createElement('button');d.type='button';d.className='wd';d.dataset.cur='Перевернуть';d.setAttribute('aria-label',`${w[0]} — показать перевод`);
-  const c=WC[i],tc=dark(c)?'#fff':'#14142B';
-  d.innerHTML=`<span class="wd-i"><span class="wd-f" style="background:${c};color:${tc}"><small>Слово №${i+1}</small><span><b>${w[0]}</b><br><span>[${w[1]}]</span></span><em style="color:#14142B">↻</em></span><span class="wd-b"><small>Перевод</small><b>${w[2]}</b><span>${w[3]}</span></span></span>`;
-  wds.append(d)});
-wds.addEventListener('click',e=>{const c=e.target.closest('.wd');if(c)c.classList.toggle('flip')});
-
-/* ---------- цены ---------- */
-const PL={1:[['Старт',22,'урок 60 мин',['Программа под вашу цель','Домашка в Telegram','Перенос за 12 ч']],['Месяц',80,'4 урока',['Экономия 8 €','Разбор ошибок голосом','Доступ к разговорному клубу'],1],['Экзамен B1',290,'12 уроков',['Пробные тесты','Устная часть с носителем','Гарантия пересдачи']]],
- 0:[['Пробный',0,'первое занятие',['Знакомство с группой','Определяем уровень','Без обязательств']],['Месяц',60,'8 занятий по 90 мин',['Группа до 6 человек','Вечером или по субботам','Разговорный клуб'],1],['Интенсив',150,'3 месяца',['A1 → A2 за 12 недель','Сертификат курса','Скидка 15%']]]};
-const plans=$('#plans');let prev=[0,0,0];
-const drawP=(m,anim)=>{const P=PL[m];
-  plans.innerHTML=P.map(([n,p,s,l,h])=>`<article class="pln${h?' hot':''}">${h?'<span class="badge">Выбирают чаще</span>':''}<h3>${n}</h3><div class="pr"><span class="pv">${p}</span> €<small>/ ${s}</small></div><ul>${l.map(x=>`<li>${x}</li>`).join('')}</ul><a class="btn${h?'':' y'}" href="#go" data-f="${m==1?'Индивидуально':'В группе'}" data-mag><span>Выбрать</span><i>→</i></a></article>`).join('');
-  if(anim&&!reduce){gsap.from('.pln',{rotationY:-70,opacity:0,transformOrigin:'0 50%',duration:.9,stagger:.08,ease:'expo.out'});
-    $$('.pv').forEach((el,i)=>{const o={v:prev[i]};gsap.to(o,{v:P[i][1],duration:1,ease:'power3.out',onUpdate:()=>el.textContent=Math.round(o.v)})})}
-  prev=P.map(x=>x[1])};
-drawP(1,false);
-const tg=$('#tg'),tgp=$('#tgp');
-const pill=(b,anim)=>{const r=b.offsetLeft-5;gsap.to(tgp,{x:r,width:b.offsetWidth,duration:anim?.6:0,ease:'expo.out'})};
-Kit.ready(()=>pill(tg.querySelector('.on'),false));
-addEventListener('resize',()=>pill(tg.querySelector('.on'),false));
-tg.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.classList.contains('on'))return;
-  tg.querySelectorAll('button').forEach(x=>{x.classList.toggle('on',x===b);x.setAttribute('aria-selected',x===b)});pill(b,true);drawP(b.dataset.m,true)});
-plans.addEventListener('click',e=>{const a=e.target.closest('[data-f]');if(a)setFmt(a.dataset.f)});
-
-if(reduce){$('#pl').remove();return}
-
-/* ---------- прелоадер: «здравствуйте» на двух азбуках ---------- */
-const plw=$('#plw'),HW=['Здраво','Zdravo','Ћао','Ćao','Ајде!','Ajde!','Говори!'];
-gsap.set(tiles,{yPercent:-130,rotate:()=>gsap.utils.random(-30,30),opacity:0});
-gsap.set(['.hero-k','.hero-t','.hd'],{opacity:0,y:30});
-gsap.set('.hp-img',{clipPath:'inset(100% 0 0 0 round 40px)'});
-gsap.set('.bb',{scale:0});
-Kit.stop();
-const pt=gsap.timeline();
-HW.forEach((w,i)=>pt.call(()=>{plw.textContent=w;plw.style.color=i%2?'#2B3BFF':'#14142B'},null,i*.2));
-pt.to('#plc',{scale:()=>Math.hypot(innerWidth,innerHeight)/36,duration:.9,ease:'expo.inOut'},'+=.15')
-  .to(plw,{color:'#fff',duration:.2},'<.2')
-  .to('#pl',{yPercent:-100,duration:.9,ease:'expo.inOut'},'+=.05')
-  .add(()=>{$('#pl').remove();Kit.start();Kit.release();intro()},'-=.5');
-
-/* ---------- герой ---------- */
-function intro(){
-  gsap.timeline()
-   .to(tiles,{yPercent:0,rotate:0,opacity:1,duration:1.2,stagger:.07,ease:'bounce.out',clearProps:'rotate'})
-   .to(['.hd','.hero-k','.hero-t'],{opacity:1,y:0,duration:1,stagger:.08,ease:'expo.out'},.4)
-   .to('.hp-img',{clipPath:'inset(0% 0 0 0 round 40px)',duration:1.3,ease:'expo.inOut'},.5)
-   .to('.bb',{scale:1,duration:.9,stagger:.12,ease:'elastic.out(1,.5)'},1)
-   .add(()=>{tiles.forEach((t,i)=>flip(i,i*.08));auto()},1.6);
+/* цены */
+const PL={i:[['Первый урок','30 минут',0,['Знакомимся и определяем уровень','План под вашу цель']],
+ ['Урок','60 минут',22,['Программа под вашу задачу','Домашка в Telegram']],
+ ['Месяц','4 урока',80,['Дешевле на 8 € чем поштучно','Разбор ошибок голосом','Разговорный клуб']],
+ ['Экзамен B1','12 уроков',290,['Пробные тесты','Устная часть с носителем']]],
+ g:[['Пробное занятие','90 минут',0,['Знакомство с группой','Без обязательств']],
+ ['Месяц','8 занятий по 90 минут',60,['Группа до 6 человек','Вечером в будни или в субботу','Разговорный клуб']],
+ ['Интенсив','12 недель',150,['С A1 до A2','Сертификат курса']]]};
+let PM='i';
+function drawP(){
+  $('#plans').innerHTML=PL[PM].map(([n,s,p,l])=>`<article class="pl"><h3>${n}<small>${s}</small></h3><ul>${l.map(x=>`<li>${x}</li>`).join('')}</ul><p class="p">${p?p+' €':'бесплатно'}</p><a class="btn sm${p?' ghost':''}" href="#pisi" data-f="${PM==='i'?(n==='Экзамен B1'?2:0):1}">Выбрать</a></article>`).join('');
 }
-let idle=true,timer;
-const auto=()=>{timer=gsap.delayedCall(3.4,()=>{if(idle)tiles.forEach((t,i)=>flip(i,i*.08));auto()})};
-tiles.forEach((t,i)=>t.addEventListener('mouseenter',()=>{idle=false;flip(i);clearTimeout(t._t);t._t=setTimeout(()=>idle=true,2500)}));
-if(fine){const hph=$('#hph'),bbs=$$('.bb').map(b=>({d:+b.dataset.depth,x:gsap.quickTo(b,'x',{duration:.6,ease:'power3'}),y:gsap.quickTo(b,'y',{duration:.6,ease:'power3'})}));
-  $('#hero').addEventListener('mousemove',e=>{const nx=e.clientX/innerWidth-.5,ny=e.clientY/innerHeight-.5;bbs.forEach(b=>{b.x(nx*b.d*40);b.y(ny*b.d*40)})});}
-gsap.to('.bb',{rotate:i=>[4,-3,3,-8][i],yPercent:-10,duration:2.6,ease:'sine.inOut',yoyo:true,repeat:-1,stagger:.5});
+$$('.tabs button').forEach(b=>b.addEventListener('click',()=>{PM=b.dataset.m;$$('.tabs button').forEach(x=>x.setAttribute('aria-selected',String(x===b)));drawP()}));
+$('#plans').addEventListener('click',e=>{const a=e.target.closest('[data-f]');if(a)setFmt(+a.dataset.f)});
+drawP();
 
-Kit.ready(()=>{
-/* уход героя */
-gsap.to('.flip-w',{yPercent:-30,opacity:.2,ease:'none',scrollTrigger:{trigger:'#hero',start:'top top',end:'bottom top',scrub:true}});
-
-/* ---------- диалог в пекарне ---------- */
-const ms=$$('#phm .m'),col=$('#phm'),view=$('.ph-v'),steps=$$('#chs li'),phs=$('#phs');
-const SN=['живые ситуации','без зубрёжки','домашка 15 минут','носитель в команде'];
-const shift=i=>{const m=ms[i];return Math.min(0,view.clientHeight-(m.offsetTop+m.offsetHeight)-16)};
-gsap.set(ms,{opacity:0,scale:.5,y:24});
-let cs=0;
-const tl=gsap.timeline({scrollTrigger:{trigger:'.ch-pin',start:'top top',end:()=>'+='+innerHeight*2.4,pin:true,scrub:.5,invalidateOnRefresh:true,
-  onUpdate:s=>{const k=Math.min(3,Math.floor(s.progress*4));if(k!==cs){cs=k;steps.forEach((l,i)=>l.classList.toggle('on',i===k));phs.textContent='урок 1 · '+SN[k]}}}});
-ms.forEach((m,i)=>{tl.to(m,{opacity:1,scale:1,y:0,duration:.6,ease:'back.out(2)'},i).to(col,{y:()=>shift(i),duration:.6,ease:'power2.inOut'},i)});
-tl.to({},{duration:.6});
-
-/* ---------- фото ---------- */
-$$('.pic').forEach(p=>{const k=+p.dataset.sp;
-  gsap.fromTo(p,{y:k*-300},{y:k*300,ease:'none',scrollTrigger:{trigger:'.pics',start:'top bottom',end:'bottom top',scrub:true}});
-  gsap.from(p.querySelector('.pic-i'),{scale:.6,opacity:0,duration:1.2,ease:'expo.out',scrollTrigger:{trigger:p,start:'top 90%'}})});
-
-/* ---------- тест: блок въезжает ---------- */
-gsap.from('.qz',{scale:.86,rotate:-2,duration:1.4,ease:'expo.out',scrollTrigger:{trigger:'.qz',start:'top 85%'}});
-
-/* ---------- слова: горизонтальная колода ---------- */
-const tr=$('#wds');const dist=()=>Math.max(0,tr.scrollWidth-innerWidth);
-const hz=gsap.to(tr,{x:()=>-dist(),ease:'none',scrollTrigger:{trigger:'.wd-pin',start:'top top',end:()=>'+='+dist(),pin:true,scrub:.6,invalidateOnRefresh:true}});
-$$('.wd').forEach((c,i)=>gsap.fromTo(c,{rotate:i%2?10:-10,y:60},{rotate:i%2?-2:2,y:0,ease:'none',scrollTrigger:{trigger:c,containerAnimation:hz,start:'left right',end:'center center',scrub:true}}));
-
-/* ---------- цены ---------- */
-gsap.from('.pln',{y:100,rotate:i=>[-5,0,5][i],opacity:0,duration:1.2,stagger:.1,ease:'expo.out',scrollTrigger:{trigger:'#plans',start:'top 85%'}});
-
-/* ---------- отзывы: «печатает…» ---------- */
-$$('.rv-m').forEach(m=>{const d=m.querySelector('.dots'),body=[m.querySelector('p'),m.querySelector('.who')];
-  gsap.set(body,{opacity:0});
-  gsap.timeline({scrollTrigger:{trigger:m,start:'top 82%'}})
-   .from(m,{scale:.4,opacity:0,transformOrigin:m.classList.contains('r')?'100% 100%':'0 100%',duration:.7,ease:'back.out(1.8)'})
-   .to(d,{opacity:1,duration:.15},'<.1').to(d,{opacity:0,duration:.15},'+=.45')
-   .to(body,{opacity:1,y:0,duration:.6,stagger:.1,ease:'expo.out'})});
-
-/* ---------- запись ---------- */
-gsap.from('.go-b',{y:120,rotate:2,duration:1.4,ease:'expo.out',scrollTrigger:{trigger:'.go-b',start:'top 88%'}});
-
-/* ---------- подвал: буквы меняют азбуку ---------- */
-const fb=new SplitText('#ftb',{type:'chars'});
-gsap.from(fb.chars,{yPercent:100,opacity:0,duration:1.1,stagger:.05,ease:'back.out(1.6)',scrollTrigger:{trigger:'.ft',start:'top 92%'}});
-fb.chars.forEach((c,i)=>c.addEventListener('mouseenter',()=>{const lat=c.textContent===CY[i];
-  gsap.to(c,{rotateX:90,duration:.18,ease:'power2.in',onComplete:()=>{c.textContent=lat?LA[i]:CY[i];gsap.to(c,{rotateX:0,duration:.4,ease:'back.out(2)'})}})}));
+/* заявка */
+const chips=$$('#fmt button');
+const setFmt=i=>chips.forEach((c,k)=>c.setAttribute('aria-checked',String(k===i)));
+chips.forEach((c,i)=>c.addEventListener('click',()=>setFmt(i)));
+$('#form').addEventListener('submit',e=>{
+  e.preventDefault();const n=$('#fn').value.trim(),c=$('#fc').value.trim();
+  $('#ferr').hidden=!!(n&&c);if(!n||!c){(!n?$('#fn'):$('#fc')).focus();return}
+  const f=chips.find(x=>x.getAttribute('aria-checked')==='true').textContent;
+  $('#form').hidden=true;const ok=$('#ok');ok.hidden=false;
+  ok.innerHTML=`<p class="big">${sr('Хвала')}, ${esc(n)}!</p><p>Заявка у нас: ${esc(f.toLowerCase())}. Напишем вам сегодня, чтобы выбрать время первого урока.</p>`;
+  ok.focus();
 });
-})();
+
+/* первый показ: плашки падают, переворачиваются и возвращаются — подсказка, что так можно */
+paint(false);
+if(!RM&&AB==='c')setTimeout(()=>{tilesTo(true,true);setTimeout(()=>tilesTo(false,true),1500)},1300);
+}

@@ -3,150 +3,159 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Говори! — сербский язык для русскоязычных</title>
-<meta name="description" content="Уроки сербского онлайн и в Белграде. Разговорный язык с первого занятия, подготовка к экзамену B1.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%228%22 fill=%22%23FF5A36%22/%3E%3Ctext x=%2216%22 y=%2223%22 font-size=%2220%22 font-family=%22Arial%22 font-weight=%22900%22 text-anchor=%22middle%22 fill=%22%23fff%22%3EГ%3C/text%3E%3C/svg%3E">
+<title>Говори! — школа сербского для русскоязычных</title>
+<meta name="description" content="Школа сербского для тех, кто переехал: пекарня, аренда, врач, МУП. Белград и онлайн. Первый урок бесплатно.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%227%22 fill=%22%23DB2D1A%22/%3E%3Ctext x=%2216%22 y=%2224%22 font-size=%2222%22 font-family=%22Arial%22 font-weight=%22900%22 text-anchor=%22middle%22 fill=%22%23fff%22%3EГ%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;800;900&family=Golos+Text:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="js/kit.css?v=3">
-<link rel="stylesheet" href="style.css">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800;900&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=10">
 </head>
-<body>
+<body data-ab="c">
+<a class="skip" href="#main">К содержанию</a>
 
-<div class="pl" id="pl" aria-hidden="true"><div class="pl-w" id="plw">Здраво</div><div class="pl-c" id="plc"></div></div>
-<div class="k-bar"></div><div class="k-grain"></div>
-
-<header class="hd" id="hd">
-  <a class="logo" href="#top"><b>Г</b>Говори!</a>
-  <nav><a href="#chat">Как учим</a><a href="#test">Тест уровня</a><a href="#words">Слова</a><a href="#price">Цены</a></nav>
-  <a class="btn y sm" href="#go" data-mag><span>Пробный урок</span></a>
+<header class="hd">
+  <a class="logo" href="#top" aria-label="Говори! — наверх"><span class="sr" lang="sr" data-c="Говори!">Говори!</span></a>
+  <nav class="nav" aria-label="Разделы"><a href="#urok">Урок</a><a href="#lazni">Слова</a><a href="#test">Тест</a><a href="#cene">Цены</a></nav>
+  <button class="ab" id="ab" type="button" role="switch" aria-checked="false" aria-label="Сербский на сайте латиницей"><i aria-hidden="true"></i><span>ћир</span><span>lat</span></button>
+  <a class="btn sm hd-cta" href="#pisi">Пробный урок</a>
 </header>
 
-<main id="top">
-<!-- ГЕРОЙ: буквы переворачиваются кириллица ↔ латиница -->
-<section class="hero" id="hero">
-  <p class="hero-k" data-up>Школа сербского · онлайн и в Белграде</p>
-  <h1 class="hero-h" aria-label="Говори!">
-    <span class="flip-w" id="flipw" aria-hidden="true"></span>
-  </h1>
-  <div class="hero-g">
-    <div class="hero-t">
-      <p class="hero-s" id="hs">Заговорите по-сербски <em>за&nbsp;3&nbsp;месяца.</em> Магазин, врач, документы и соседи — с&nbsp;первого урока.</p>
-      <div class="hero-a"><a class="btn" href="#test" data-mag><span>Узнать свой уровень</span><i>→</i></a><span class="hero-sw">наведите на буквы ↑ — <b>ћирилица</b> ↔ <b>latinica</b></span></div>
+<main id="main">
+
+<section class="hero wrap" id="top">
+  <h1 class="vh">Говори! — школа сербского для русскоязычных</h1>
+  <p class="where">Школа сербского для тех, кто переехал. <span class="w sr" lang="sr" data-c="Београд" data-t="Белград">Београд</span> и онлайн.</p>
+  <div class="tiles" id="tiles" role="group" aria-label="Буквы логотипа: нажмите, чтобы перевернуть"></div>
+  <div class="lede">
+    <p class="hi"><span class="w sr" lang="sr" data-c="Здраво!" data-t="Привет!">Здраво!</span><br>Это вы уже умеете.</p>
+    <div class="lede-r">
+      <p>Сербский пишут двумя алфавитами. Кириллицу вы знаете с&nbsp;детства, латиницу прочитаете за&nbsp;вечер. Учиться нужно другому&nbsp;— говорить: в&nbsp;пекарне, с&nbsp;хозяйкой квартиры, у&nbsp;врача и&nbsp;в&nbsp;МУПе. Этому и&nbsp;учим.</p>
+      <div class="cta"><a class="btn" href="#pisi">Пробный урок — бесплатно</a><a class="btn ghost" href="#test">Узнать уровень за минуту</a></div>
     </div>
-    <div class="hero-ph" id="hph">
-      <div class="hp-img"><img src="img/p21.webp" alt="Занятие в школе «Говори!»"></div>
-      <div class="bb b1" data-depth="1.4">Zdravo! 👋<small>Привет!</small></div>
-      <div class="bb b2" data-depth="-1">Hvala lepo<small>Большое спасибо</small></div>
-      <div class="bb b3" data-depth=".8">Može kafa?<small>Можно кофе?</small></div>
-      <div class="bb b4" data-depth="-1.8">Ћ</div>
+  </div>
+  <p class="hint">Нажмите на любую букву. Или <button class="link" type="button" data-flip>переверните весь сайт</button>: сербские слова здесь живут на двух алфавитах, как вывески в Белграде.</p>
+</section>
+
+<section class="urok" id="urok">
+  <div class="wrap urok-g">
+    <div class="urok-l">
+      <h2>Урок первый: пекара</h2>
+      <p>Каждый урок — сцена из жизни в Сербии. Сначала говорим, потом разбираем, почему так. Попробуйте сами: купите бурек.</p>
+      <ul class="learn">
+        <li><b>Сцены вместо учебника.</b> Банк, рынок, аренда, МУП — по сцене на урок.</li>
+        <li><b>Падежи через примеры.</b> Таблицы не учим наизусть.</li>
+        <li><b>Домашка на 15 минут</b> в Telegram, голосом или текстом.</li>
+        <li><b>Разговорный клуб</b> с носителями раз в месяц.</li>
+      </ul>
+    </div>
+    <div class="scene">
+      <div class="chat" id="chat" aria-live="polite"></div>
+      <div class="reply" id="reply"></div>
+    </div>
+    <div class="rc-w">
+      <div class="rc" id="rc" aria-label="Чек из пекарни">
+        <p class="c"><b><span class="sr" lang="sr" data-c="ПЕКАРА „КОД МИРЕ“">ПЕКАРА „КОД МИРЕ“</span></b><br><span class="sr" lang="sr" data-c="Цетињска 12, Београд">Цетињска 12, Београд</span></p>
+        <p class="c line"><span class="sr" lang="sr" data-c="ФИСКАЛНИ РАЧУН">ФИСКАЛНИ РАЧУН</span></p>
+        <div id="rci"><p class="row empty">…</p></div>
+        <div class="tot" id="rct" hidden>
+          <p class="row big"><span class="sr" lang="sr" data-c="УКУПНО">УКУПНО</span><span>300,00</span></p>
+          <p class="c"><span class="sr" lang="sr" data-c="Хвала, пријатно!">Хвала, пријатно!</span></p>
+          <p class="c bar" aria-hidden="true"></p>
+        </div>
+      </div>
+      <p class="rc-cap">Чек тоже на сербском. Переключите алфавит — и он перепечатается.</p>
     </div>
   </div>
 </section>
 
-<div class="tape" aria-hidden="true"><div data-marquee data-speed="34"><div class="mq-t"><span>Dobar dan ✺ Izvolite ✺ Polako ✺ Ajde! ✺ Hvala ✺ Prijatno ✺ Komšija ✺ Baš lepo ✺&nbsp;</span><span>Dobar dan ✺ Izvolite ✺ Polako ✺ Ajde! ✺ Hvala ✺ Prijatno ✺ Komšija ✺ Baš lepo ✺&nbsp;</span></div></div></div>
+<section class="lazni wrap" id="lazni">
+  <div class="lz-h">
+    <h2>Половина слов похожа на&nbsp;русские. Половина из&nbsp;них врёт.</h2>
+    <p>Нажмите на слово и проверьте, что вы подумали. На уроках таких ловушек десятки, и все с примерами из жизни.</p>
+  </div>
+  <ul class="lz" id="lz"></ul>
+</section>
 
-<!-- КАК УЧИМ: живой диалог в телефоне -->
-<section class="chat" id="chat">
-  <div class="ch-pin">
-    <div class="ch-l">
-      <p class="kick">Урок №1 · ситуация «пекара»</p>
-      <h2 class="h2" data-split>Учим язык, <i>который нужен в&nbsp;жизни</i></h2>
-      <ol class="ch-s" id="chs">
-        <li class="on"><b>01</b><div><h3>Живые ситуации</h3><p>Банк, МУП, рынок, аренда — разыгрываем диалоги, а не читаем учебник.</p></div></li>
-        <li><b>02</b><div><h3>Без зубрёжки</h3><p>Грамматика через примеры. Падежи — без боли и таблиц.</p></div></li>
-        <li><b>03</b><div><h3>Домашка 15 минут</h3><p>Короткие задания в Telegram, которые реально успеваешь сделать.</p></div></li>
-        <li><b>04</b><div><h3>Носитель в команде</h3><p>Раз в месяц — разговорный клуб с носителями языка.</p></div></li>
-      </ol>
-    </div>
-    <div class="phone" id="phone">
-      <div class="ph-top"><span class="ph-av">🥐</span><div><b>Pekara «Kod Mire»</b><small id="phs">урок 1 · живые ситуации</small></div></div>
-      <div class="ph-v"><div class="ph-m" id="phm">
-        <div class="m l"><p>Dobar dan! Izvolite?</p><small>Добрый день! Что желаете?</small></div>
-        <div class="m r"><p>Dobar dan! Jedan burek sa sirom, molim.</p><small>Один бурек с сыром, пожалуйста.</small></div>
-        <div class="m l"><p>Može. Još nešto?</p><small>Хорошо. Что-нибудь ещё?</small></div>
-        <div class="m r"><p>I jogurt. Koliko košta?</p><small>И йогурт. Сколько стоит?</small></div>
-        <div class="m l"><p>Trista dinara.</p><small>Триста динаров.</small></div>
-        <div class="m r"><p>Izvolite. Hvala!</p><small>Пожалуйста. Спасибо!</small></div>
-        <div class="m l"><p>Prijatno! 😊</p><small>Приятного аппетита!</small></div>
-        <div class="m tag">✓ Вы только что купили бурек по-сербски</div>
-      </div></div>
-      <div class="ph-in"><span>Napišite poruku…</span><i>➤</i></div>
+<section class="grad" id="grad">
+  <div class="wrap grad-g">
+    <figure class="map">
+      <img src="img/p3.webp" alt="Вид с Калемегдана: Дунай, остров и Новый Белград" loading="lazy" width="2048" height="1474">
+      <ul class="pins" id="pins"></ul>
+      <figcaption>Вид с Калемегдана. Нажмите на подпись — услышите слово, если в браузере есть сербский голос.</figcaption>
+    </figure>
+    <div class="grad-t">
+      <h2>Учебник — весь Белград</h2>
+      <p>Занятия в классе на Дорчоле или онлайн. А разговорный клуб — на улице: Калемегдан, рынок, кафана. Слова лучше запоминаются там, где они живут.</p>
+      <dl class="fmt">
+        <div><dt>Индивидуально</dt><dd>Онлайн или в классе. Программа под вашу цель: работа, документы, школа для ребёнка.</dd></div>
+        <div><dt>В группе</dt><dd>До 6 человек. Вечером в будни или по субботам.</dd></div>
+        <div><dt>Экзамен B1</dt><dd>Пробные тесты, устная часть с носителем, разбор каждой ошибки.</dd></div>
+      </dl>
     </div>
   </div>
 </section>
 
-<!-- ФОТО -->
-<section class="pics" id="pics">
-  <figure class="pic p1" data-sp="-.12"><div class="pic-i"><img src="img/p19.webp" alt="Группа на занятии" loading="lazy"></div><figcaption>Группы <span>до 6 чел.</span></figcaption></figure>
-  <figure class="pic p2" data-sp=".1"><div class="pic-i"><img src="img/p13.webp" alt="Тетрадь и кофе" loading="lazy"></div><figcaption>Домашка <span>15 мин</span></figcaption></figure>
-  <h2 class="pics-h" data-split>Не курсы, а&nbsp;<i>своя компания</i> в&nbsp;новой стране</h2>
-  <figure class="pic p3" data-sp=".2"><div class="pic-i"><img src="img/p23.webp" alt="Разговорный клуб в парке" loading="lazy"></div><figcaption>Клуб <span>в парке</span></figcaption></figure>
-  <figure class="pic p4" data-sp="-.08"><div class="pic-i"><img src="img/p3.webp" alt="Старая гравюра Белграда" loading="lazy"></div><figcaption>Белград <span>история</span></figcaption></figure>
-</section>
-
-<!-- ТЕСТ -->
 <section class="test" id="test">
-  <div class="qz">
-    <div class="qz-l"><h2 class="h2 lt" data-split>Какой у&nbsp;вас уровень?</h2><p data-up>4 вопроса, 1 минута. Подберём группу или формат индивидуальных занятий.</p>
-      <div class="qz-dots" id="qd"><i class="on"></i><i></i><i></i><i></i></div></div>
-    <div class="qbox" id="qbox">
-      <div id="qwrap"><div class="qn" id="qn"></div><div class="qq" id="qq"></div><div class="qa" id="qa"></div></div>
-      <div class="res" id="res" hidden><div class="qn">Ваш уровень</div><b id="lvl">A1</b><p id="lvtx"></p><a class="btn" href="#go" data-mag><span>Записаться в группу</span><i>→</i></a><button class="again" id="again" type="button">пройти ещё раз ↺</button></div>
+  <div class="wrap test-g">
+    <div>
+      <h2>Какой у вас уровень?</h2>
+      <p>Четыре вопроса, одна минута. По ответам подберём группу или индивидуальный план.</p>
+      <ol class="dots" id="qd" aria-hidden="true"><li></li><li></li><li></li><li></li></ol>
+    </div>
+    <div class="qbox" id="qbox" aria-live="polite"></div>
+  </div>
+</section>
+
+<section class="cene wrap" id="cene">
+  <div class="ce-h">
+    <h2>Цены</h2>
+    <div class="tabs" role="tablist" aria-label="Формат занятий">
+      <button type="button" role="tab" aria-selected="true" data-m="i">Индивидуально</button>
+      <button type="button" role="tab" aria-selected="false" data-m="g">В группе</button>
     </div>
   </div>
+  <div class="plans" id="plans" role="tabpanel"></div>
+  <p class="note">Оплата за месяц вперёд. Если урок отменили больше чем за 12 часов, переносим бесплатно.</p>
 </section>
 
-<!-- СЛОВА: горизонтальная колода -->
-<section class="words" id="words">
-  <div class="wd-pin">
-    <div class="wd-h"><h2 class="h2" data-split>Слова недели</h2><p>Нажмите на карточку — она перевернётся.</p></div>
-    <div class="wd-tr" id="wds"></div>
-  </div>
-</section>
-
-<!-- ЦЕНЫ -->
-<section class="price" id="price">
-  <div class="pr-h"><h2 class="h2" data-split>Цены</h2>
-    <div class="tg" id="tg" role="tablist"><i class="tg-p" id="tgp"></i><button class="on" data-m="1" role="tab" aria-selected="true">Индивидуально</button><button data-m="0" role="tab" aria-selected="false">В группе</button></div></div>
-  <div class="plans" id="plans"></div>
-</section>
-
-<!-- ОТЗЫВЫ: как сообщения -->
-<section class="rev" id="rev">
-  <h2 class="h2" data-split>Что пишут <i>ученики</i></h2>
-  <div class="rv-l">
-    <div class="rv-m"><div class="dots"><i></i><i></i><i></i></div><p>«Через два месяца сама поговорила с хозяйкой квартиры про ремонт. Без переводчика!»</p><span class="who"><b style="background:var(--pink)">А</b>Алина, Белград</span></div>
-    <div class="rv-m r"><div class="dots"><i></i><i></i><i></i></div><p>«Сдал экзамен на B1 с первого раза. Особенно помогли пробные тесты и разбор ошибок.»</p><span class="who"><b style="background:var(--mint)">Д</b>Дмитрий, Нови-Сад</span></div>
-    <div class="rv-m"><div class="dots"><i></i><i></i><i></i></div><p>«Группа по вечерам — лучшее, что случилось со мной после переезда. Ещё и друзей нашла.»</p><span class="who"><b style="background:var(--yel)">М</b>Мария, онлайн</span></div>
-  </div>
-</section>
-
-<!-- ЗАПИСЬ -->
-<section class="go" id="go">
-  <div class="go-b">
-    <div class="go-l"><h2 class="go-h" data-split>Первый урок — <span>бесплатно</span></h2><p data-up>30 минут: знакомимся, определяем уровень и цель. Напишем в Telegram в течение пары часов.</p></div>
-    <div class="go-r">
-      <form id="f" novalidate>
-        <label class="fl"><input name="n" required placeholder=" "><span>Ваше имя</span></label>
-        <label class="fl"><input name="c" required placeholder=" "><span>Telegram или телефон</span></label>
-        <p class="fk">Формат</p>
-        <div class="chips" id="fmt"><button type="button" class="on">Индивидуально</button><button type="button">В группе</button><button type="button">Подготовка к экзамену</button></div>
-        <button class="btn y" type="submit" data-mag><span>Записаться бесплатно</span><i>→</i></button>
-      </form>
-      <div class="ok" id="ok" hidden><b id="okb">Super!</b><p>Заявка у нас. Скоро напишем, чтобы выбрать время.</p></div>
+<section class="pisi" id="pisi">
+  <div class="wrap pisi-g">
+    <div>
+      <h2>Напишите нам <span class="sr" lang="sr" data-c="„Здраво“">„Здраво“</span></h2>
+      <p>Первый урок бесплатный: 30 минут, знакомимся и определяем уровень. Ответим в Telegram в течение пары часов.</p>
     </div>
+    <form class="form" id="form" novalidate>
+      <label for="fn">Как вас зовут</label>
+      <input id="fn" name="name" autocomplete="name" required>
+      <label for="fc">Telegram или телефон</label>
+      <input id="fc" name="contact" required>
+      <p class="lab" id="fl">Формат</p>
+      <div class="chips" id="fmt" role="radiogroup" aria-labelledby="fl">
+        <button type="button" role="radio" aria-checked="true">Индивидуально</button>
+        <button type="button" role="radio" aria-checked="false">В группе</button>
+        <button type="button" role="radio" aria-checked="false">Экзамен B1</button>
+      </div>
+      <label for="fm">Первое сообщение — уже по-сербски</label>
+      <textarea id="fm" name="msg" rows="2" lang="sr"></textarea>
+      <p class="err" id="ferr" hidden>Напишите имя и контакт — без них не сможем ответить.</p>
+      <button class="btn" type="submit">Отправить</button>
+    </form>
+    <div class="ok" id="ok" hidden tabindex="-1"></div>
   </div>
 </section>
+
 </main>
 
 <footer class="ft">
-  <a class="ft-big" href="#top" id="ftb" aria-label="Наверх">ГОВОРИ!</a>
-  <div class="ft-r"><span>© 2026 Говори! · Школа сербского</span><span>Белград · онлайн по всему миру</span><span>Демо-проект студии noise. Компания вымышленная.</span></div>
+  <div class="wrap">
+    <p class="ft-big"><span class="sr" lang="sr" data-c="Говори!">Говори!</span></p>
+    <div class="ft-r">
+      <p>Школа сербского. Белград, Дорчол, и онлайн.</p>
+      <p>Демо-проект студии noise. Компания вымышленная. <a href="img/CREDITS.txt">Фото: CC0</a></p>
+    </div>
+  </div>
 </footer>
 
-<script src="js/gsap.min.js"></script><script src="js/ScrollTrigger.min.js"></script><script src="js/SplitText.min.js"></script><script src="js/lenis.min.js"></script>
-<script src="js/kit.js?v=4"></script>
-<script src="app.js"></script>
+<script src="app.js?v=10"></script>
 </body>
 </html>
