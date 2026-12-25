@@ -319,3 +319,16 @@ body[data-ab=l] .btn{box-shadow:5px 5px 0 var(--lat)}
  .ft-big{font-size:16vw}
 }
 @media (prefers-reduced-motion:reduce){.bb,.tape .mq{animation:none}}
+
+/* Кто учит */
+.uc{padding-bottom:clamp(64px,8vw,116px);padding-top:clamp(64px,8vw,116px)}
+.ucs{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.ucc{display:flex;flex-direction:column;gap:10px;padding:20px 20px 22px;border-radius:20px;background:#fff;border:2px solid var(--ink);box-shadow:5px 5px 0 var(--ink);min-height:206px}
+.ucc:nth-child(1){background:var(--yel)}.ucc:nth-child(2){background:var(--mint)}.ucc:nth-child(3){background:var(--pink)}
+.ucc b{font:800 clamp(20px,1.7vw,26px)/1.1 var(--disp);letter-spacing:-.02em}
+.ucc p{margin:0;font-size:15px;line-height:1.5}
+.uc-r{font-size:13px;color:var(--mut)}
+.ucc-q p{font-size:18px;font-weight:500;margin-bottom:auto}
+.ucc-q b{font:600 14px/1.4 'Golos Text',system-ui,sans-serif;color:var(--mut);letter-spacing:0}
+@media (max-width:1080px){.ucs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:640px){.ucs{gap:10px;grid-template-columns:minmax(0,1fr)}.ucc{min-height:0}}
